@@ -28,17 +28,21 @@ app.use("/api/payroll", payrollRoutes);
 
 // Connect Database and initialize scheduled background tasks
 connectDB().then(() => {
-    initAttendanceCron();
+  initAttendanceCron();
 });
 
 app.get("/", (req, res) => {
-    res.json({
-        message: "Employee Management API is running",
-    });
+  res.json({
+    message: "Employee Management API is running",
+  });
 });
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+if (require.main === module) {
+  app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
-});
+  });
+}
+
+module.exports = app;
