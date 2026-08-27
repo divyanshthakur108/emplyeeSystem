@@ -268,13 +268,14 @@ async function seedActiveData() {
       }
     }
     console.log("Payroll records seeded.");
-
     console.log("✅ All active database demo data seeded successfully!");
-    process.exit(0);
   } catch (err) {
     console.error("Seeding error:", err);
-    process.exit(1);
   }
 }
 
-seedActiveData();
+if (require.main === module) {
+  seedActiveData().then(() => process.exit(0));
+}
+
+module.exports = { seedActiveData };
